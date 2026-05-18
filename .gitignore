@@ -1,25 +1,30 @@
-# CakePHP 3
+# Зависимости
+/vendor/
+/node_modules/
+/package-lock.json
 
-/vendor/*
-/config/app.php
+# Окружение
+.env
 
-/tmp/cache/models/*
-!/tmp/cache/models/empty
-/tmp/cache/persistent/*
-!/tmp/cache/persistent/empty
-/tmp/cache/views/*
-!/tmp/cache/views/empty
-/tmp/sessions/*
-!/tmp/sessions/empty
-/tmp/tests/*
-!/tmp/tests/empty
+# Загруженные файлы (не хранить в git)
+/public/images/*
+!/public/images/.gitkeep
 
-/logs/*
-!/logs/empty
+# Smarty — генерируемые файлы
+/var/cache/*
+/var/templates_c/*
+/var/configs/*
+!/var/cache/.gitkeep
+!/var/templates_c/.gitkeep
+!/var/configs/.gitkeep
 
-# CakePHP 2
+# Логи
+*.log
 
-/app/tmp/*
-/app/Config/core.php
-/app/Config/database.php
-/vendors/*
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
