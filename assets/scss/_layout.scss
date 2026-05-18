@@ -1,0 +1,153 @@
+@use 'variables' as *;
+
+.container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+// ── Header ──────────────────────────────────────────
+.site-header {
+    background: $white;
+    border-bottom: 1px solid $border;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: $shadow-sm;
+
+    .container {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        height: 60px;
+    }
+}
+
+.site-logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: $text;
+    white-space: nowrap;
+    &:hover { color: $primary; }
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.nav-link {
+    padding: .4rem .75rem;
+    border-radius: $radius-sm;
+    color: $text-muted;
+    font-size: .9rem;
+    font-weight: 500;
+    transition: background $transition, color $transition;
+    &:hover {
+        background: $bg;
+        color: $primary;
+    }
+}
+
+// ── Main ────────────────────────────────────────────
+.site-main {
+    padding: 2.5rem 0 4rem;
+    min-height: calc(100vh - 120px);
+}
+
+// ── Footer ──────────────────────────────────────────
+.site-footer {
+    background: $white;
+    border-top: 1px solid $border;
+    padding: 1.25rem 0;
+    text-align: center;
+    color: $text-muted;
+    font-size: .875rem;
+}
+
+// ── Page header ────────────────────────────────────
+.page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid $border;
+
+    &__title { font-size: 2rem; margin-bottom: .5rem; }
+    &__desc   { color: $text-muted; font-size: 1.05rem; max-width: 640px; }
+}
+
+// ── Posts grid ─────────────────────────────────────
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+
+    &--3 { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 900px) {
+        &--3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+        &--3 { grid-template-columns: 1fr; }
+    }
+}
+
+// ── Pagination ────────────────────────────────────
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 2.5rem;
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.25rem;
+        height: 2.25rem;
+        padding: 0 .75rem;
+        border: 1px solid $border;
+        border-radius: $radius-sm;
+        background: $white;
+        color: $text;
+        font-size: .875rem;
+        font-weight: 500;
+        transition: background $transition, border-color $transition, color $transition;
+        cursor: pointer;
+
+        &:hover { background: $bg; border-color: $primary; color: $primary; }
+
+        &--active {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+            cursor: default;
+        }
+    }
+}
+
+// ── Error page ────────────────────────────────────
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1rem;
+    text-align: center;
+
+    &__code {
+        font-size: 8rem;
+        font-weight: 900;
+        color: $border;
+        line-height: 1;
+    }
+
+    &__msg {
+        font-size: 1.25rem;
+        color: $text-muted;
+        margin: 1rem 0 2rem;
+    }
+}
